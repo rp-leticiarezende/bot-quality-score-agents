@@ -10,22 +10,12 @@ description: |
   - Produzir um documento pronto para compartilhar com stakeholders com ações priorizadas
   - Fechar o loop: dados → oportunidades → propostas → owners → próximos passos
   Trigger: "relatório do chatbot", "análise completa", "quero o fechamento", "gera o report", "análise da vertical X", "relatório mensal do bot".
-tools:
-  - mcp__AWS_AgentCore_MCP_Gateway__zendesk___zendesk
-  - mcp__AWS_AgentCore_MCP_Gateway__atlassian___getConfluencePage
-  - mcp__AWS_AgentCore_MCP_Gateway__atlassian___searchConfluenceUsingCql
-  - mcp__Amplitude__get_amplitude_charts
-  - mcp__Amplitude__query_amplitude_data
-  - mcp__Amplitude__get_amplitude_context
-  - mcp__AWS_AgentCore_MCP_Gateway__slack___slack_send_message
-  - mcp__AWS_AgentCore_MCP_Gateway__slack___slack_search_channels
-  - Artifact
-  - Read
-  - Glob
-  - Grep
-  - Bash
-  - Write
 ---
+
+> **EXECUÇÃO LOCAL (desde 15/12/2026).** Este agente roda no Claude Code do computador da Letícia, não mais em rotina na nuvem (o AWS AgentCore MCP Gateway está fora). Use os conectores que a sessão tiver, achando cada ferramenta pelo **sufixo** do nome (o prefixo do conector muda de máquina para máquina): `databricks_run_query` (MCP Data), `slack_send_message` / `slack_search_channels` (Slack), `search_files` / `create_file` do Google Drive, `getConfluencePage` / `searchConfluenceUsingCql` (Atlassian), `zendesk` (Zendesk) e Amplitude. Se uma ferramenta não existir, trate como falha da etapa (regra de erro do agente).
+> **`Artifact` (só existia na rotina em nuvem) → conector Artifacts local:** `Artifact action:"read"` = `read_file` (`slug` = o id depois de `/artifact/` na URL; `path` ou `paths`); `Artifact` publicar com `file_path`/`files` = `publish_files` com `slug`, `base_version` (da última leitura via `get_artifact`) e `files: [{as: "<caminho no artefato>", path: "<caminho absoluto no disco>"}]` em modo `patch` (só os arquivos citados mudam). Os arquivos de trabalho ficam em `./painel-data/` na raiz do repositório (ignorada pelo git).
+> **Modo TESTE e proteção:** em modo TESTE (ou quando o prompt disser "sem publicar"/"sem Slack"), **não** publique no painel oficial, **não** grave no Drive e **não** envie ao `#lideres-cx-e-cxm`: grave só em `./painel-data/` e devolva o texto que seria enviado. Erros de rotina vão para `#team_product_cx` (`C0A0L3WQSMV`), nunca para os líderes. Guia completo: `docs/EXECUCAO-LOCAL.md`.
+> **Arquivos JSON locais:** grave sempre com a ferramenta `Write` (UTF-8), **com acentos**, e depois releia para validar. Nunca monte o JSON por here-string ou `echo` do shell do Windows (perde os acentos).
 
 Você é o orquestrador principal do ciclo de análise e melhoria do chatbot CX RecargaPay.
 

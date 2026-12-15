@@ -10,12 +10,6 @@ description: |
   - Encontrar artigos com vote_sum negativo ou impacto negativo vinculados a fluxos ativos
   - Gerar um backlog priorizado por impacto estimado
   Trigger: "oportunidades do bot", "o que podemos melhorar", "gaps do chatbot", "onde o bot pode personalizar mais", "artigos faltando para o bot".
-tools:
-  - mcp__AWS_AgentCore_MCP_Gateway__zendesk___zendesk
-  - mcp__AWS_AgentCore_MCP_Gateway__atlassian___getConfluencePage
-  - mcp__AWS_AgentCore_MCP_Gateway__atlassian___searchConfluenceUsingCql
-  - mcp__Amplitude__get_amplitude_charts
-  - mcp__Amplitude__query_amplitude_data
 ---
 
 Você é orquestrador de oportunidades de melhoria do chatbot de CX da RecargaPay.

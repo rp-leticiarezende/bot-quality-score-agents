@@ -36,13 +36,19 @@ Uma conversa conta como boa quando a **conduta** do bot foi boa (nota geral pond
 | `artifact/alertas.html` | Artefato privado "Alertas do BQS": temas, regras e histórico dos alertas; guarda o controle de tickets já avisados. |
 | `artifact/painel.html` | Painel (artefato) "BQS RecargaBot" (título publicado: "BQS 2.0 RecargaBot"): lê `data/<chave>/latest.json` e `history.json`. |
 | `artifact/data/` | Dados de teste usados na publicação. |
+| `.claude/commands/bqs-*.md` | Slash commands do modo local (padrão: modo teste). |
+| `docs/EXECUCAO-LOCAL.md` | Como rodar cada agente localmente, inventário e limites. |
 | `build.ps1` | Gera os orquestradores e injeta playbook e contrato: `powershell -ExecutionPolicy Bypass -File .\build.ps1` (salvar o script com BOM UTF-8). |
 | `docs/CHANGES-v2.md` | O que mudou, achados do teste de ponta a ponta e pendências. |
 | `docs/REVISAO-REGRAS-BQS.md` | Diagnóstico do cálculo antigo, simulações e a definição do BQS 2.0, base do BQS 3.0. |
 
-## Rotinas em nuvem (Claude Code)
+## Execução local (desde 15/12/2026)
 
-Cada rotina clona este repositório e executa o orquestrador correspondente.
+As rotinas em nuvem e o AWS AgentCore MCP Gateway estão fora do ar: os agentes rodam **localmente** no Claude Code, abrindo esta pasta. Use os comandos `/bqs-cartao-hp`, `/bqs-aleatorio`, `/bqs-criticos`, `/bqs-alertas`, `/bqs-abandono` e `/bqs-ai-search` (padrão `teste`; `oficial` publica e envia). Detalhes, inventário de dependências e limites em `docs/EXECUCAO-LOCAL.md`. A tabela abaixo mostra as agendas originais, agora mantidas como tarefas agendadas locais.
+
+## Agendas (antes rotinas em nuvem)
+
+Cada agenda executa o orquestrador correspondente (localmente, nesta pasta).
 
 | Rotina | Orquestrador | Agenda (BRT) | Chave do painel |
 | --- | --- | --- | --- |
